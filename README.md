@@ -14,12 +14,12 @@ sudo apt install -y build-essential gfortran git patch libopenmpi-dev openmpi-bi
 ### 2. Clone Quantum ESPRESSO and SCTK
 Clone the Quantum ESPRESSO repository, enter the directory, clone SCTK inside it, and apply the compatibility patch:
 ```bash
-git clone https://gitlab.com -b master
+git clone https://gitlab.com/QEF/q-e.git
 cd q-e
-git clone https://github.com -b main SCTK
+git checkout 96cdd5ac6af9c060be392a95f14dbcbca5c1a890
+git clone https://github.com/mitsuaki1987/sctk.git -b main SCTK
 patch -p1 < SCTK/patch.diff
 ```
-> **Optional:** To use the latest experimental features (such as finite-momentum Cooper pairs for coherence length and penetration depth), replace `-b master` with `-b develop` for `q-e` and `-b main` with `-b develop` for `SCTK`.
 
 ### 3. Configure and Compile
 ```bash
